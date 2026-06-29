@@ -85,9 +85,10 @@ function Navbar() {
                 e.currentTarget.style.transform = "scale(0.95)";
               }}
               onMouseUp={(e) => {
-                e.currentTarget.style.transform = "scale(1.1)";
+                const target = e.currentTarget;
+                target.style.transform = "scale(1.1)";
                 setTimeout(() => {
-                  e.currentTarget.style.transform = "scale(1)";
+                  target.style.transform = "scale(1)";
                 }, 150);
               }}
             >
@@ -168,9 +169,10 @@ function Navbar() {
                 e.currentTarget.style.transform = "scale(0.95)";
               }}
               onMouseUp={(e) => {
-                e.currentTarget.style.transform = "scale(1.1)";
+                const target = e.currentTarget;
+                target.style.transform = "scale(1.1)";
                 setTimeout(() => {
-                  e.currentTarget.style.transform = "scale(1)";
+                  target.style.transform = "scale(1)";
                 }, 150);
               }}
             >
