@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Verticals() {
   return (
     <section className="verticals-section">
@@ -15,7 +17,7 @@ function Verticals() {
               className="vertical-card-bg"
               style={{
                 backgroundImage:
-                  "url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600&auto=format&fit=crop')",
+                  "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop')",
               }}
             ></div>
 
@@ -31,9 +33,9 @@ function Verticals() {
                 delivery networks.
               </p>
 
-              <a href="#services" className="vertical-link">
+              <Link to="/services" className="vertical-link">
                 Learn More <i className="fa-solid fa-arrow-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -43,7 +45,7 @@ function Verticals() {
               className="vertical-card-bg"
               style={{
                 backgroundImage:
-                  "url('https://images.unsplash.com/photo-1522441815192-d9f240683b66?q=80&w=600&auto=format&fit=crop')",
+                  "url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=600&auto=format&fit=crop')",
               }}
             ></div>
 
@@ -61,9 +63,9 @@ function Verticals() {
                 producers across China, the UAE, and strategic corridors.
               </p>
 
-              <a href="#services" className="vertical-link">
+              <Link to="/services" className="vertical-link">
                 Learn More <i className="fa-solid fa-arrow-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -89,9 +91,9 @@ function Verticals() {
                 outputs into end-user international retail spaces.
               </p>
 
-              <a href="#services" className="vertical-link">
+              <Link to="/services" className="vertical-link">
                 Learn More <i className="fa-solid fa-arrow-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -101,7 +103,7 @@ function Verticals() {
               className="vertical-card-bg"
               style={{
                 backgroundImage:
-                  "url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=600&auto=format&fit=crop')",
+                  "url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=600&auto=format&fit=crop')",
               }}
             ></div>
 
@@ -119,9 +121,9 @@ function Verticals() {
                 owned maritime and aviation capital investments.
               </p>
 
-              <a href="#services" className="vertical-link">
+              <Link to="/services" className="vertical-link">
                 Learn More <i className="fa-solid fa-arrow-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -147,9 +149,9 @@ function Verticals() {
                 production to mitigate foreign currency deficits.
               </p>
 
-              <a href="#services" className="vertical-link">
+              <Link to="/services" className="vertical-link">
                 Learn More <i className="fa-solid fa-arrow-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

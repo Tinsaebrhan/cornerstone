@@ -566,6 +566,16 @@ a {
   opacity: 0.85;
 }
 
+/* Large Hero Logo */
+.hero-logo-large {
+  height: 140px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 32px;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.15));
+  transition: var(--transition-smooth);
+}
+
 .hero-content .hero-actions {
   display: flex;
   gap: 16px;
@@ -1713,6 +1723,7 @@ a {
 }
 
 .form-group input[type="text"],
+.form-group input[type="email"],
 .form-group select {
   width: 100%;
   padding: 14px 18px;
@@ -1726,6 +1737,7 @@ a {
 }
 
 .form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
 .form-group select:focus {
   outline: none;
   border-color: var(--color-royal-blue);
@@ -2149,6 +2161,638 @@ a {
 }
 
 /* --------------------------------------------------------------------------
+   16. Page Hero Banners (Inner Pages)
+   -------------------------------------------------------------------------- */
+.page-hero-banner {
+  position: relative;
+  padding: 160px 0 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+}
+
+.page-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.page-hero-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(238, 242, 255, 0.88),
+    rgba(248, 249, 250, 0.95)
+  );
+  z-index: 2;
+}
+
+.dark .page-hero-bg::after {
+  background: linear-gradient(
+    rgba(10, 20, 36, 0.88),
+    rgba(15, 30, 54, 0.95)
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.page-hero-title {
+  font-size: 3rem;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  margin-top: 16px;
+}
+
+.page-hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   17. About Page — CEO Section
+   -------------------------------------------------------------------------- */
+.about-ceo-section {
+  padding: 100px 0;
+  background: var(--color-bg-primary);
+}
+
+.ceo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.ceo-photo-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  text-align: center;
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+.ceo-photo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.2);
+}
+
+.ceo-photo-wrap {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 24px;
+  border: 4px solid var(--color-royal-blue);
+  box-shadow: var(--shadow-glow);
+}
+
+.ceo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ceo-photo-meta h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.ceo-photo-meta p {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.ceo-details {
+  position: relative;
+}
+
+.ceo-mandate-label {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--color-royal-glow);
+  color: var(--color-royal-blue);
+  margin-bottom: 16px;
+}
+
+.ceo-details-title {
+  font-size: 1.85rem;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.ceo-details p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.ceo-quote-box {
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-left: 4px solid var(--color-royal-blue);
+  background: var(--color-bg-secondary);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+}
+
+.ceo-quote-box p {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   18. About Page — CSR Section
+   -------------------------------------------------------------------------- */
+.csr-section {
+  padding: 100px 0;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-card-border);
+}
+
+.csr-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 620px;
+  margin: 16px auto 0;
+}
+
+.csr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.csr-card {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  padding: 32px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.csr-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-royal-blue), transparent);
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.csr-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-royal-blue);
+  box-shadow: var(--shadow-premium);
+}
+
+.csr-card:hover::before {
+  opacity: 1;
+}
+
+.csr-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-royal-glow);
+  border: 1px solid var(--color-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-royal-blue);
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+
+.csr-card:hover .csr-card-icon {
+  background: var(--color-royal-blue);
+  color: var(--color-white);
+  box-shadow: var(--shadow-glow);
+}
+
+.csr-card h4 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-text-primary);
+}
+
+.csr-card p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   19. About Page — Awards Section
+   -------------------------------------------------------------------------- */
+.awards-section {
+  padding: 100px 0;
+  background: var(--color-bg-primary);
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.awards-text {
+  position: relative;
+}
+
+.awards-title {
+  font-size: 2.2rem;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.awards-text p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.awards-img-card {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+.awards-img-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.2);
+}
+
+.awards-img-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   20. Services Page — Logistics Expansion & Fleet
+   -------------------------------------------------------------------------- */
+.logistics-expansion-section {
+  padding: 100px 0;
+  background: var(--color-bg-primary);
+  border-top: 1px solid var(--color-card-border);
+}
+
+.logistics-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 640px;
+  margin: 16px auto 0;
+}
+
+.logistics-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.fleet-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  padding: 36px 28px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.fleet-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-royal-blue), transparent);
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.fleet-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-royal-blue);
+  box-shadow: var(--shadow-premium);
+}
+
+.fleet-card:hover::before {
+  opacity: 1;
+}
+
+.fleet-card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-royal-glow);
+  border: 1px solid var(--color-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-royal-blue);
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+
+.fleet-card:hover .fleet-card-icon {
+  background: var(--color-royal-blue);
+  color: var(--color-white);
+  box-shadow: var(--shadow-glow);
+}
+
+.fleet-card-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--color-card-border);
+  border: 1px solid var(--color-card-border);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-royal-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.fleet-card h4 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-text-primary);
+}
+
+.fleet-card p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   21. Services Page — Manufacturing Section
+   -------------------------------------------------------------------------- */
+.manufacturing-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #0a1424, #0f1e36);
+  color: #fff;
+}
+
+.dark .manufacturing-section {
+  background: linear-gradient(135deg, #060a12, #0a1424);
+}
+
+.manufacturing-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.manufacturing-title {
+  font-size: 2.2rem;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+.manufacturing-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 16px;
+}
+
+.manufacturing-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.manufacturing-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.manufacturing-check-item i {
+  color: var(--color-success);
+  font-size: 1.1rem;
+}
+
+.manufacturing-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.manufacturing-stat-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(10px);
+}
+
+.manufacturing-stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-royal-blue);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-num {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-royal-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.stat-desc {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   22. Catalog Page — Gold Theme Variants for Agro-Export
+   -------------------------------------------------------------------------- */
+.gold-border {
+  border-color: var(--color-card-border-gold) !important;
+}
+
+.gold-border:hover {
+  border-color: var(--color-gold-main) !important;
+  box-shadow: var(--shadow-glow-gold) !important;
+}
+
+.gold-border::after {
+  background: var(--color-gold-main) !important;
+}
+
+.gold-bg {
+  background: var(--color-gold-glow) !important;
+  border-color: var(--color-card-border-gold) !important;
+  color: var(--color-gold-main) !important;
+}
+
+.gold-hover-text:hover {
+  color: var(--color-gold-main) !important;
+}
+
+.tab-agro-btn.active {
+  background: var(--color-gold-main) !important;
+  box-shadow: var(--shadow-glow-gold) !important;
+}
+
+.agro-grid .catalog-card:hover .catalog-card-icon {
+  transform: scale(1.1);
+  color: var(--color-gold-main);
+}
+
+/* --------------------------------------------------------------------------
+   23. Services Section Dark Background Override
+   -------------------------------------------------------------------------- */
+.services-section {
+  background: linear-gradient(135deg, #0a1424, #0f1e36) !important;
+  color: #fff;
+}
+
+.dark .services-section {
+  background: linear-gradient(135deg, #060a12, #0a1424) !important;
+}
+
+.services-section .section-title.text-white {
+  color: #fff !important;
+}
+
+.services-section .underline-light {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+}
+
+.services-section .accordion-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.services-section .accordion-item.active {
+  background: rgba(42, 96, 211, 0.15);
+  border-color: var(--color-royal-blue);
+}
+
+.services-section .accordion-header {
+  color: #fff;
+}
+
+.services-section .accordion-body p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.services-section .acc-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.services-section .acc-title {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   24. Header Background Fix — Logo Always Visible
+   -------------------------------------------------------------------------- */
+.main-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.dark .main-header {
+  background: rgba(10, 20, 36, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.main-header.scrolled {
+  background: var(--color-bg-primary) !important;
+  backdrop-filter: blur(20px);
+}
+
+/* --------------------------------------------------------------------------
+   25. Message Section (About Page)
+   -------------------------------------------------------------------------- */
+.message-section {
+  padding: 100px 0;
+  background: var(--color-bg-primary);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
    16. Responsive Design
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
@@ -2187,6 +2831,21 @@ a {
 
   .footer-top-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .ceo-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .awards-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .manufacturing-grid {
+    grid-template-columns: 1fr;
     gap: 40px;
   }
 }
@@ -2265,6 +2924,42 @@ a {
     text-align: center;
     gap: 16px;
   }
+
+  .page-hero-title {
+    font-size: 2.2rem;
+  }
+
+  .page-hero-banner {
+    padding: 130px 0 60px;
+    min-height: 340px;
+  }
+
+  .ceo-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .awards-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .manufacturing-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .manufacturing-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .manufacturing-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .logistics-fleet-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2298,5 +2993,18 @@ a {
 
   .step-line {
     transform: translateY(-18px);
+  }
+
+  .page-hero-title {
+    font-size: 1.85rem;
+  }
+
+  .ceo-photo-wrap {
+    width: 160px;
+    height: 160px;
+  }
+
+  .csr-grid {
+    grid-template-columns: 1fr;
   }
 }

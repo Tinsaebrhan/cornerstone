@@ -1,5 +1,8 @@
 import useThemeStore from "@/store/theme";
 import { Moon, Sun } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import logo1 from "@/assets/images/logo1.png";
+import logo2 from "@/assets/images/logo2.png";
 
 function Navbar() {
   const { theme, toggleTheme } = useThemeStore();
@@ -8,28 +11,44 @@ function Navbar() {
     <>
       <header className="main-header">
         <div className="container header-container">
+          <Link to="/" className="logo-link">
+            <img
+              src={theme === "dark" ? logo1 : logo2}
+              alt="Ovid Trade House Logo"
+              className="brand-logo"
+            />
+          </Link>
+
           <nav className="nav-menu" id="nav-menu">
-            <a href="#home" className="nav-item active">
+            <NavLink to="/" className="nav-item" end>
               Home
-            </a>
-            <a href="#about" className="nav-item">
+            </NavLink>
+            <NavLink to="/about" className="nav-item">
               About Us
-            </a>
-            <a href="#services" className="nav-item">
+            </NavLink>
+            <NavLink to="/services" className="nav-item">
               Logistics & Services
-            </a>
-            <a href="#portfolio" className="nav-item">
+            </NavLink>
+            <NavLink to="/catalog" className="nav-item">
               Materials & Portfolio
-            </a>
-            <a href="#contact" className="nav-item">
+            </NavLink>
+            <NavLink to="/contact" className="nav-item">
               Partnerships & RFP
-            </a>
+            </NavLink>
           </nav>
 
           <div className="header-actions">
-            <a href="#contact" className="btn btn-primary btn-nav-cta">
-              Initiate RFP
+            <a
+              href="/Company Profile Ovid Trade House.pdf"
+              download="Company Profile Ovid Trade House.pdf"
+              className="btn btn-secondary btn-nav-cta"
+            >
+              <i className="fa-solid fa-file-pdf"></i> Profile
             </a>
+
+            <Link to="/contact" className="btn btn-primary btn-nav-cta">
+              Initiate RFP
+            </Link>
 
             {/* Theme Toggle Icon in Navbar (Desktop) */}
             <button
@@ -102,7 +121,7 @@ function Navbar() {
           </button>
           <div className="mobile-logo-container">
             <img
-              src="assets/logo1.png"
+              src={theme === "dark" ? logo1 : logo2}
               alt="Ovid Trade House Logo"
               className="mobile-brand-logo"
             />
@@ -167,26 +186,34 @@ function Navbar() {
           </div>
 
           <nav className="mobile-nav-menu">
-            <a href="#home" className="mobile-nav-item">
+            <NavLink to="/" className="mobile-nav-item" end>
               Home
-            </a>
-            <a href="#about" className="mobile-nav-item">
+            </NavLink>
+            <NavLink to="/about" className="mobile-nav-item">
               About Us
-            </a>
-            <a href="#services" className="mobile-nav-item">
+            </NavLink>
+            <NavLink to="/services" className="mobile-nav-item">
               Logistics & Services
-            </a>
-            <a href="#portfolio" className="mobile-nav-item">
+            </NavLink>
+            <NavLink to="/catalog" className="mobile-nav-item">
               Materials & Portfolio
-            </a>
-            <a href="#contact" className="mobile-nav-item">
+            </NavLink>
+            <NavLink to="/contact" className="mobile-nav-item">
               Partnerships & RFP
+            </NavLink>
+            <a
+              href="/Company Profile Ovid Trade House.pdf"
+              download="Company Profile Ovid Trade House.pdf"
+              className="mobile-nav-item"
+              style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--color-gold-main)" }}
+            >
+              <i className="fa-solid fa-file-pdf"></i> Download Profile (PDF)
             </a>
           </nav>
           <div className="mobile-nav-cta">
-            <a href="#contact" className="btn btn-primary w-100 text-center">
+            <Link to="/contact" className="btn btn-primary w-100 text-center">
               Initiate RFP
-            </a>
+            </Link>
           </div>
         </div>
       </div>

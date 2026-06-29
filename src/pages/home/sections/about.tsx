@@ -1,5 +1,10 @@
-import img1 from "@/assets/images/logo1.png";
+import useThemeStore from "@/store/theme";
+import logo1 from "@/assets/images/logo1.png";
+import logo2 from "@/assets/images/logo2.png";
+
 function About() {
+  const { theme } = useThemeStore();
+
   return (
     <section id="about" className="about-section">
       <div className="container">
@@ -13,7 +18,7 @@ function About() {
         <div className="executive-frame">
           <div className="exec-portrait-side">
             <div className="exec-card-glass">
-              <img src={img1} alt="Yonas Tadesse" className="exec-photo" />
+              <img src={theme === "dark" ? logo1 : logo2} alt="Ovid Logo" className="exec-photo" />
               {/* <div className="exec-meta">
                 <span className="exec-name">Yonas Tadesse</span>
                 <span className="exec-title">

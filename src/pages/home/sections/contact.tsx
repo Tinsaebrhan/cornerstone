@@ -32,7 +32,7 @@ function Contact() {
             <form
               id="rfp-step-form"
               className="rfp-form"
-              action="mailto:Info@ovid-tradinghouse.com"
+              action="mailto:Info@ovid-tradehouse.com"
               method="GET"
             >
               {/* Step 1 Panel */}
